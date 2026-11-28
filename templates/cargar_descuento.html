@@ -139,7 +139,9 @@ function configurarAutocompletar({ inputTexto, inputId, contenedorSugerencias, o
     resultados.forEach((r) => {
       const opcion = document.createElement("div");
       opcion.textContent = r.nombre;
-      opcion.addEventListener("click", () => {
+      opcion.addEventListener("pointerdown", (evento) => {
+        evento.preventDefault();
+
         inputTexto.value = r.nombre;
         inputId.value = r.id;
         contenedorSugerencias.classList.remove("abierto");
@@ -298,7 +300,9 @@ const buscarDroExcel = debounce(async (texto) => {
   resultados.forEach((r) => {
     const opcion = document.createElement("div");
     opcion.textContent = r.nombre;
-    opcion.addEventListener("click", () => {
+    opcion.addEventListener("pointerdown", (evento) => {
+      evento.preventDefault();
+
       droExcelInput.value = r.nombre;
       droExcelSugerencias.classList.remove("abierto");
     });

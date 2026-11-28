@@ -117,7 +117,9 @@ function configurarAutocompletarBusqueda(inputId, tipo) {
     resultados.forEach((r) => {
       const opcion = document.createElement("div");
       opcion.textContent = r.nombre;
-      opcion.addEventListener("click", () => {
+      opcion.addEventListener("pointerdown", (evento) => {
+        evento.preventDefault();
+
         input.value = r.nombre;
         contenedorSugerencias.classList.remove("abierto");
       });
