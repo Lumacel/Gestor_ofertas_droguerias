@@ -127,7 +127,7 @@ function configurarAutocompletarLibre(inputId, tipo) {
     resultados.forEach((r) => {
       const opcion = document.createElement("div");
       opcion.textContent = r.nombre;
-      opcion.addEventListener("pointerdown", (evento) => {
+      opcion.addEventListener("mousedown", (evento) => {
         evento.preventDefault();
 
         input.value = r.nombre;
